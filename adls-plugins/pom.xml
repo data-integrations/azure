@@ -82,6 +82,18 @@
         </exclusion>
       </exclusions>
     </dependency>
+    <!-- snappy-java and zstd-jni are optional in avro and previously came in via avro-ipc.
+         Declare them at compile scope so ADLSBatchSink Avro snappy/zstandard codecs work inside PluginClassLoader. -->
+    <dependency>
+      <groupId>org.xerial.snappy</groupId>
+      <artifactId>snappy-java</artifactId>
+      <version>1.1.10.12</version>
+    </dependency>
+    <dependency>
+      <groupId>com.github.luben</groupId>
+      <artifactId>zstd-jni</artifactId>
+      <version>1.5.5-5</version>
+    </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
